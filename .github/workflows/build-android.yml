@@ -1,6 +1,6 @@
 name: Build Android
 permissions:
-  contents: write
+  contents: read
 
 # runs only when something in Android/ (or this workflow) changes. Nothing is signed: it fetches hev-socks5-tunnel,
 # compiles the app with the native library for debug and release, and runs the unit tests
@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
-      contents: write
+      contents: read
 
     steps:
     - name: Checkout code
@@ -52,3 +52,9 @@ jobs:
 
     - name: Run the unit tests
       run: gradle -p Android testDebugUnitTest
+
+    - name: Upload build artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: app-debug-apk
+        path: app/build/outputs/apk/**/*.apk
