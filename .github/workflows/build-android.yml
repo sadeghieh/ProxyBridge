@@ -53,8 +53,11 @@ jobs:
     - name: Run the unit tests
       run: gradle -p Android testDebugUnitTest
 
+    - name: List APK outputs
+      run: find app -type f -name '*.apk' -print
+
     - name: Upload build artifact
       uses: actions/upload-artifact@v4
       with:
         name: app-debug-apk
-        path: Android/build/outputs/apk/**/*.apk
+        path: app/build/outputs/apk/**/*.apk
