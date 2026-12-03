@@ -1,6 +1,6 @@
 name: Build Android
 permissions:
-  contents: read
+  contents: write
 
 # runs only when something in Android/ (or this workflow) changes. Nothing is signed: it fetches hev-socks5-tunnel,
 # compiles the app with the native library for debug and release, and runs the unit tests
@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
-      contents: read
+      contents: write
 
     steps:
     - name: Checkout code
